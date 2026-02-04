@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Közéleti Monitor</title>
+    <style>
+        /* Színvilág beállítása */
+        :root {
+            --hatter: #000000;
+            --szoveg: #ffffff;
+            --kiemelt: #ffb300; /* Borostyánsárga */
+            --szoveg-halvany: #cccccc;
+        }
+
+        body { 
+            font-family: 'Courier New', Courier, monospace; 
+            line-height: 1.6; 
+            margin: 0; 
+            background: var(--hatter); 
+            color: var(--szoveg); 
+        }
+
+        header { 
+            border-bottom: 2px solid var(--kiemelt); 
+            padding: 30px; 
+            text-align: center; 
+        }
+
+        header h1 { 
+            color: var(--kiemelt); 
+            margin: 0; 
+            text-transform: uppercase; 
+            letter-spacing: 4px; 
+        }
+
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+
+        /* Cikk kártya stílusa */
+        article { 
+            margin-bottom: 50px; 
+            border: 1px solid #333; 
+            padding: 20px;
+        }
+
+        h2 { color: var(--kiemelt); border-bottom: 1px solid var(--kiemelt); display: inline-block; }
+        
+        /* A "3 soros" és eltűnő effektus */
+        .cikk-kivonat {
+            position: relative;
+            max-height: 4.8em; /* Kb. 3 sor (1.6-os sorközzel számolva) */
+            overflow: hidden;
+            color: var(--szoveg-halvany);
+            transition: max-height 0.5s ease;
+        }
+
+        /* Az elhalványodó réteg az alján */
+        .cikk-kivonat::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(transparent, var(--hatter));
+        }
+
+        /* Gomb stílusa */
+        .olvasd-tovabb {
+            background: transparent;
+            color: var(--kiemelt);
+            border: 1px solid var(--kiemelt);
+            padding: 8px 15px;
+            cursor: pointer;
+            font-family: inherit;
+            margin-top: 15px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .olvasd-tovabb:hover {
+            background: var(--kiemelt);
+            color: #000;
+        }
+
+        /* Amikor ki van tágítva a cikk */
+        .nyitott {
+            max-height: 2000px !important;
+        }
+        .nyitott::after {
+            display: none;
+        }
+
+        footer { text-align: center; color: var(--kiemelt); padding: 40px; border-top: 1px solid #333; }
+        a { color: var(--kiemelt); text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>KÖZÉLETI MONITOR</h1>
+    <p>CRITICAL_VOICE_v1.0</p>
+</header>
+
+<div class="container">
+    
+    <article>
+        <h2>A válság küszöbén</h2>
+        <div class="meta">2026-02-04 | Szerző: Admin</div>
+        
+        <div id="cikk1" class="cikk-kivonat">
+            Ez a cikk a mai gazdasági helyzet mélyelemzését tartalmazza. Itt több sornyi szövegnek kellene lennie, hogy látszódjon az elhalványodás. A harmadik sor után a szöveg fokozatosan beleolvad a fekete háttérbe, jelezve, hogy van még tartalom, ami csak a gombra kattintva válik láthatóvá az olvasó számára. Ez egy letisztult megoldás.
+        </div>
+        
+        <button class="olvasd-tovabb" onclick="toggleCikk('cikk1')">Olvasd tovább</button>
+    </article>
+
+</div>
+
+<script>
+    function toggleCikk(id) {
+        const cikk = document.getElementById(id);
+        const gomb = event.target;
+        
+        if (cikk.classList.contains('nyitott')) {
+            cikk.classList.remove('nyitott');
+            gomb.innerText = "Olvasd tovább";
+        } else {
+            cikk.classList.add('nyitott');
+            gomb.innerText = "Kevesebb";
+        }
+    }
+</script>
+
+<footer>
+    <p>[ RENDSZER ONLINE - 2026 ]</p>
+</footer>
+
+</body>
+</html>
